@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ShopMaster.Api/ShopMaster.Api.csproj" />
+  <Project Path="ShopMaster.Application/ShopMaster.Application.csproj" />
+  <Project Path="ShopMaster.Domain/ShopMaster.Domain.csproj" />
+  <Project Path="ShopMaster.Infrastructure/ShopMaster.Infrastructure.csproj" />
+</Solution>

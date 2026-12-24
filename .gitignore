@@ -1,0 +1,81 @@
+# =====================================
+# ShopMaster - .NET 10
+# =====================================
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Rider
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Logs
+*.log
+logs/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.local.json
+
+# User-specific files
+*.rsuser
+*.sln.ide
+
+# Test results
+TestResults/
+coverage/
+coverage.*
+
+# Database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.cache
+
+# Publish outputs
+publish/
+PublishOutput/
+
+# =====================================
+# End of ShopMaster .gitignore
+# =====================================
