@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShopMaster.Application.Services.Products;
@@ -18,6 +19,7 @@ namespace ShopMaster.Api.Controllers
             return Ok(products);
         }
 
+        [Authorize]
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<Product?>> GetById(Guid id)
         {     
