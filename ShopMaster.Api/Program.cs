@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Identity;
 using ShopMaster.Application.Services.Products;
+using ShopMaster.Domain.Entities;
 using ShopMaster.Infrastructure;
 using ShopMaster.Infrastructure.Persistence;
 
@@ -12,7 +14,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IProductService, ProductService>();
-
+builder.Services.AddScoped<
+    IPasswordHasher<User>,
+    PasswordHasher<User>>();
 
 var app = builder.Build();
 
@@ -27,5 +31,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+await DatabaseSeeder.SeedAsync(app.Services);
 
 app.Run();

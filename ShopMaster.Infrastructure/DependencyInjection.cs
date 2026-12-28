@@ -22,6 +22,12 @@ public static class DependencyInjection
 
         services.AddScoped<IProductRepository, ProductRepository>();
 
+        services.AddScoped<IUserRepository, UserRepository>();
+
+        services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+
+        services.AddScoped<IRoleRepository, RoleRepository>();
+
         return services;
     }
 }
