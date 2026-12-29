@@ -1,6 +1,7 @@
 using System;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using ShopMaster.Application.Common.Exceptions;
 using ShopMaster.Application.DTOs.Auth;
 using ShopMaster.Application.Repositories;
 using ShopMaster.Domain.Entities;
@@ -15,12 +16,12 @@ public class AuthService(IConfiguration configuration, IUserRepository userRepos
         var refreshToken = await refreshTokenRepository.GetByTokenHashAsync(hashedRefreshToken);
         if(refreshToken == null)
         {
-            throw new UnauthorizedAccessException("Invalid refreshToken.");
+            throw new UnauthorizedException("The refresh token is invalid.");
         }
 
         if (!refreshToken.IsActive)
         {
-            throw new UnauthorizedAccessException("refreshToken expired.");
+            throw new UnauthorizedException("The refresh token has expired or has been revoked.");
         }
 
         var response = await CreateAuthResponseAsync(refreshToken.User);
@@ -62,13 +63,13 @@ public class AuthService(IConfiguration configuration, IUserRepository userRepos
         var user = await userRepository.GetByEmailAsync(normalizeEmail);
         if(user == null)
         {
-            throw new UnauthorizedAccessException("Invalid email or password.");
+            throw new UnauthorizedException("The email or password is incorrect.");
         }
         var resultCheckPassword = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, loginDto.Password);
       
         if (resultCheckPassword == PasswordVerificationResult.Failed)
         {
-          throw new UnauthorizedAccessException("Invalid email or password.");
+          throw new UnauthorizedException("The email or password is incorrect.");
         }
         
         var response = await CreateAuthResponseAsync(user);
@@ -92,10 +93,10 @@ public class AuthService(IConfiguration configuration, IUserRepository userRepos
         var result = await userRepository.GetByEmailAsync(normalizeEmail);
         if(result != null)
         {
-            throw new InvalidOperationException("Email already exists.");
+            throw new ConflictException("A user with this email already exists.");
         }
         var role = await roleRepository.GetByNameAsync("User")
-                   ?? throw new InvalidOperationException("Default role not found.");
+                   ?? throw new InvalidOperationException("The default role 'User' is not configured.");
 
         User user = new User()
         {

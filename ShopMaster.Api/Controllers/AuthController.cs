@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using ShopMaster.Api.Common;
 using ShopMaster.Application.DTOs.Auth;
 using ShopMaster.Application.Services.Auth;
 
@@ -11,63 +11,43 @@ namespace ShopMaster.Api.Controllers
     [ApiController]
     public class AuthController(IAuthService authService) : ControllerBase
     {
-        [HttpPost("register")]   
-        public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto registerDto)
+        [HttpPost("register")]
+        public async Task<ActionResult<ApiResponse<AuthResponseDto>>> Register(RegisterDto registerDto)
         {
-            try
-            {
-               var response = await authService.Register(registerDto);
-               return Ok(response);
-            }
-            catch (System.Exception)
-            {
-                
-                return NotFound();
-            }
+            var response = await authService.Register(registerDto);
+            return Ok(ApiResponse<AuthResponseDto>.Success(response));
         }
 
-        [HttpPost("login")]   
-        public async Task<ActionResult<AuthResponseDto>> Login(LoginDto loginDto)
+        [HttpPost("login")]
+        public async Task<ActionResult<ApiResponse<AuthResponseDto>>> Login(LoginDto loginDto)
         {
-            try
-            {
-               var response = await authService.Login(loginDto);
-               return Ok(response);
-            }
-            catch (System.Exception)
-            {
-                
-                return NotFound();
-            }
+            var response = await authService.Login(loginDto);
+            return Ok(ApiResponse<AuthResponseDto>.Success(response));
         }
 
-        [HttpPost("refresh-token")]   
-        public async Task<ActionResult<AuthResponseDto>> RefreshToken(RefreshTokenRequestDto refreshTokenRequestDto)
+        [HttpPost("refresh-token")]
+        public async Task<ActionResult<ApiResponse<AuthResponseDto>>> RefreshToken(RefreshTokenRequestDto refreshTokenRequestDto)
         {
-            try
-            {
-               var response = await authService.HandleRefreshToken(refreshTokenRequestDto);
-               return Ok(response);
-            }
-            catch (System.Exception)
-            {
-                
-                return NotFound();
-            }
+            var response = await authService.HandleRefreshToken(refreshTokenRequestDto);
+            return Ok(ApiResponse<AuthResponseDto>.Success(response));
         }
 
         [Authorize]
         [HttpPost("logout")]
-        public async Task<IActionResult> Logout()
+        public async Task<ActionResult<ApiResponse<object?>>> Logout()
         {
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (userIdClaim is null || !Guid.TryParse(userIdClaim, out var userId))
-                return Unauthorized();
+            {
+                return Unauthorized(ApiResponse<object?>.Fail(
+                    "User identity is missing or invalid.",
+                    new[] { new ApiError { Code = "Unauthorized", Message = "User identity is missing or invalid." } }));
+            }
 
             await authService.Logout(userId);
 
-            return NoContent();
+            return Ok(ApiResponse<object?>.Success(null, "Logged out successfully."));
         }
     }
 }
