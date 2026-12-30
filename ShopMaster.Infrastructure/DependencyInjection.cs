@@ -22,11 +22,19 @@ public static class DependencyInjection
 
         services.AddScoped<IProductRepository, ProductRepository>();
 
+        services.AddScoped<IProductImageRepository, ProductImageRepository>();
+
         services.AddScoped<IUserRepository, UserRepository>();
 
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
         services.AddScoped<IRoleRepository, RoleRepository>();
+
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
+
+        services.AddScoped<ICartRepository, CartRepository>();
+
+        services.AddScoped<ICartItemRepository, CartItemRepository>();
 
         return services;
     }

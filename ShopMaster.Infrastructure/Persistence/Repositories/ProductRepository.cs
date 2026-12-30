@@ -7,15 +7,51 @@ namespace ShopMaster.Infrastructure.Persistence.Repositories;
 
 public class ProductRepository(AppDbContext context) : IProductRepository
 {
-    async Task<List<Product>> IProductRepository.GetAllAsync()
+    public async Task<List<Product>> GetAllAsync()
     {
-        var result = await context.Products.ToListAsync();
-        return result;
+        return await context.Products
+            .AsNoTracking()
+            .ToListAsync();
     }
 
-    async Task<Product?> IProductRepository.GetByIdAsync(Guid id)
+    public async Task<Product?> GetByIdAsync(Guid id)
     {
-        var result = await context.Products.FindAsync(id);
-        return result;
+        return await context.Products
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == id);
+    }
+
+    public async Task<Product?> GetBySlugAsync(string slug)
+    {
+        return await context.Products
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Slug == slug);
+    }
+
+    public async Task<Product> AddAsync(Product product)
+    {
+        await context.Products.AddAsync(product);
+        await context.SaveChangesAsync();
+        return product;
+    }
+
+    public async Task<Product> UpdateAsync(Product product)
+    {
+        context.Entry(product).State = EntityState.Modified;
+        await context.SaveChangesAsync();
+        return product;
+    }
+
+    public async Task DeleteAsync(Product product) {
+        context.Products.Remove(product);
+        await context.SaveChangesAsync();
+    }
+
+    public async Task<List<Product>> GetByCategoryIdAsync(Guid categoryId)
+    {
+          return await context.Products
+            .AsNoTracking()
+            .Where(p => p.CategoryId == categoryId)
+            .ToListAsync();
     }
 }
