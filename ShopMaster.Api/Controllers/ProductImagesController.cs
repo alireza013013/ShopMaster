@@ -24,7 +24,7 @@ namespace ShopMaster.Api.Controllers
             return Ok(ApiResponse<List<ProductImageResponseDTO>>.Success(images));
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [Consumes("multipart/form-data")]
         public async Task<ActionResult<ApiResponse<ProductImageResponseDTO>>> Upload(
@@ -54,7 +54,7 @@ namespace ShopMaster.Api.Controllers
             return Ok(ApiResponse<ProductImageResponseDTO>.Success(image));
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPut("{imageId:guid}")]
         public async Task<ActionResult<ApiResponse<ProductImageResponseDTO>>> Update(
             Guid productId,
@@ -66,7 +66,7 @@ namespace ShopMaster.Api.Controllers
             return Ok(ApiResponse<ProductImageResponseDTO>.Success(image));
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPut("{imageId:guid}/primary")]
         public async Task<ActionResult<ApiResponse<object?>>> SetPrimary(Guid productId, Guid imageId)
         {
@@ -75,7 +75,7 @@ namespace ShopMaster.Api.Controllers
             return Ok(ApiResponse<object?>.Success(null, "Primary image updated successfully."));
         }
 
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{imageId:guid}")]
         public async Task<ActionResult<ApiResponse<object?>>> Delete(Guid productId, Guid imageId)
         {
