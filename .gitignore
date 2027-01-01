@@ -60,6 +60,9 @@ coverage.*
 *.db
 *.sqlite
 
+# Uploaded files
+ShopMaster.Api/Storage/
+
 # OS files
 .DS_Store
 Thumbs.db

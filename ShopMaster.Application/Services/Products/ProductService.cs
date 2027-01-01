@@ -1,5 +1,6 @@
 using System;
 using ShopMaster.Application.Common.Exceptions;
+using ShopMaster.Application.Common.Storage;
 using ShopMaster.Application.DTOs.Products;
 using ShopMaster.Application.Repositories;
 using ShopMaster.Domain.Entities;
@@ -8,7 +9,8 @@ namespace ShopMaster.Application.Services.Products;
 
 public class ProductService(
     IProductRepository productRepository,
-    ICategoryRepository categoryRepository) : IProductService
+    ICategoryRepository categoryRepository,
+    IFileStorageService fileStorageService) : IProductService
 {
     public async Task<ProductResponseDTO> CreateAsync(CreateProductRequestDTO dto)
     {
@@ -83,7 +85,14 @@ public class ProductService(
         var product = await productRepository.GetByIdAsync(id)
             ?? throw new NotFoundException("Product not found.");
 
+        var imageStorageKeys = product.Images.Select(i => i.StorageKey).ToList();
+
         await productRepository.DeleteAsync(product);
+
+        foreach (var storageKey in imageStorageKeys)
+        {
+            await fileStorageService.DeleteAsync(storageKey);
+        }
     }
 
     public async Task<List<ProductResponseDTO>> GetAllAsync()
@@ -130,7 +139,7 @@ public class ProductService(
         return slug.Trim().ToLowerInvariant();
     }
 
-    private static ProductResponseDTO MapToResponse(Product product)
+    private ProductResponseDTO MapToResponse(Product product)
     {
         return new ProductResponseDTO
         {
@@ -149,7 +158,7 @@ public class ProductService(
                 .Select(i => new ProductImageResponseDTO
                 {
                     Id = i.Id,
-                    Url = i.Url,
+                    Url = fileStorageService.GetUrl(i.StorageKey),
                     AltText = i.AltText,
                     SortOrder = i.SortOrder,
                     IsPrimary = i.IsPrimary

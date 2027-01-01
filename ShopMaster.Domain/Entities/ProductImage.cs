@@ -11,7 +11,10 @@ public class ProductImage : BaseEntity
     public Product Product { get; set; } = null!;
 
     [MaxLength(500)]
-    public required string Url { get; set; }
+    public required string StorageKey { get; set; }
+
+    [MaxLength(100)]
+    public required string ContentType { get; set; }
 
     [MaxLength(200)]
     public string? AltText { get; set; }
