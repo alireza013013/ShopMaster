@@ -10,6 +10,7 @@ public class ProductRepository(AppDbContext context) : IProductRepository
     public async Task<List<Product>> GetAllAsync()
     {
         return await context.Products
+            .Include(p => p.Images)
             .AsNoTracking()
             .ToListAsync();
     }
@@ -17,6 +18,7 @@ public class ProductRepository(AppDbContext context) : IProductRepository
     public async Task<Product?> GetByIdAsync(Guid id)
     {
         return await context.Products
+            .Include(p => p.Images)
             .AsNoTracking()
             .FirstOrDefaultAsync(c => c.Id == id);
     }
@@ -24,6 +26,7 @@ public class ProductRepository(AppDbContext context) : IProductRepository
     public async Task<Product?> GetBySlugAsync(string slug)
     {
         return await context.Products
+            .Include(p => p.Images)
             .AsNoTracking()
             .FirstOrDefaultAsync(c => c.Slug == slug);
     }
@@ -50,6 +53,7 @@ public class ProductRepository(AppDbContext context) : IProductRepository
     public async Task<List<Product>> GetByCategoryIdAsync(Guid categoryId)
     {
           return await context.Products
+            .Include(p => p.Images)
             .AsNoTracking()
             .Where(p => p.CategoryId == categoryId)
             .ToListAsync();

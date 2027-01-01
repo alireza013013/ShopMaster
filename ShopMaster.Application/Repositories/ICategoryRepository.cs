@@ -11,6 +11,8 @@ public interface ICategoryRepository
 
     Task<Category?> GetBySlugAsync(string slug);
 
+    Task<bool> HasProductsAsync(Guid categoryId);
+
     Task<Category> AddAsync(Category category);
 
     Task<Category> UpdateAsync(Category category);

@@ -28,6 +28,11 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
             .FirstOrDefaultAsync(c => c.Slug == slug);
     }
 
+    public async Task<bool> HasProductsAsync(Guid categoryId)
+    {
+        return await context.Products.AnyAsync(p => p.CategoryId == categoryId);
+    }
+
     public async Task<Category> AddAsync(Category category)
     {
         await context.Categories.AddAsync(category);
